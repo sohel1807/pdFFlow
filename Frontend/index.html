@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>PDF Flow | Merge, Split &amp; Organize</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="/" aria-label="PDF Flow home">PDF<span>Flow</span></a>
+    <div class="nav-text"><span class="status-dot"></span> Merge · split · organize</div>
+</header>
+
+<main class="container">
+    <div id="message" class="message hidden"></div>
+
+    <section id="startScreen" class="start-screen">
+        <div class="hero">
+            <span class="eyebrow">MERGE · SPLIT · ORGANIZE</span>
+            <h1>PDFs,<br><span>your way.</span></h1>
+            <p>Merge whole files, or split out just the pages you need.</p>
+        </div>
+
+        <fieldset class="mode-picker">
+            <legend>Choose how you want to work</legend>
+            <label class="mode-card">
+                <input type="radio" name="workflowMode" value="merge" checked>
+                <span class="mode-icon merge-icon" aria-hidden="true">+</span>
+                <span class="mode-copy">
+                    <strong>Quick merge</strong>
+                    <span>Combine complete PDFs in the order shown.</span>
+                </span>
+                <span class="mode-check" aria-hidden="true">✓</span>
+            </label>
+            <label class="mode-card">
+                <input type="radio" name="workflowMode" value="pages">
+                <span class="mode-icon pages-icon" aria-hidden="true">▤</span>
+                <span class="mode-copy">
+                    <strong>Split &amp; organize pages</strong>
+                    <span>Select, reorder, or edit pages, then export your selection.</span>
+                </span>
+                <span class="mode-check" aria-hidden="true">✓</span>
+            </label>
+        </fieldset>
+
+        <section class="upload-section" id="uploadSection" aria-label="Upload PDF files">
+            <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M16 21V5m0 0-6 6m6-6 6 6M6 20v6h20v-6" />
+                </svg>
+            </div>
+            <h2>Drop PDFs to get started</h2>
+            <p id="uploadHint">Add one or more files to merge them into one PDF</p>
+
+            <label class="primary-btn browse-btn">
+                <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple>
+                Choose PDF files
+            </label>
+
+            <p class="small-text">PDF files only <span>·</span> Up to 25 MB per file <span>·</span> 100 MB total</p>
+        </section>
+
+        <div class="trust-note">
+            <span aria-hidden="true">✓</span> No sign-up needed
+            <span class="trust-divider">·</span> Your files stay yours
+        </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden" aria-labelledby="editorTitle">
+        <div class="workspace-header">
+            <div class="editor-heading">
+                <span id="editorEyebrow" class="eyebrow">QUICK MERGE</span>
+                <h1 id="editorTitle">Organize your pages</h1>
+                <p id="editorDescription">Combine complete PDFs in the order shown.</p>
+            </div>
+            <div class="editor-header-actions">
+                <p id="pageCount" class="page-count">0 pages</p>
+                <label class="secondary-btn add-files-btn">
+                    <input type="file" id="addFiles" accept=".pdf,application/pdf" multiple>
+                    + Add PDFs
+                </label>
+            </div>
+        </div>
+
+        <section id="quickMergeView" class="quick-merge-view hidden" aria-labelledby="filesHeading">
+            <div class="pages-heading">
+                <h2 id="filesHeading">PDFs in your new file</h2>
+                <div class="pages-heading-actions">
+                    <p>Use the arrows to change the order</p>
+                    <button id="sortDocumentsBtn" type="button" class="sort-btn">Sort A-Z</button>
+                </div>
+            </div>
+            <ol id="documentList" class="document-list"></ol>
+        </section>
+
+        <section id="pageEditor" class="page-editor hidden" aria-label="Page organizer">
+            <div class="editor-tools">
+                <div class="toolbar">
+                    <button id="selectAllBtn">Select all</button>
+                    <button id="deselectBtn">Deselect all</button>
+                    <span class="toolbar-divider" aria-hidden="true"></span>
+                    <button id="duplicateBtn">Duplicate</button>
+                    <button id="rotateBtn">Rotate</button>
+                    <button id="deleteBtn" class="danger-btn">Delete</button>
+                    <button id="reverseBtn">Reverse order</button>
+                    <span class="toolbar-divider" aria-hidden="true"></span>
+                    <button id="undoBtn" aria-label="Undo">↶ Undo</button>
+                    <button id="redoBtn" aria-label="Redo">↷ Redo</button>
+                    <button id="addBlankBtn">+ Blank page</button>
+                </div>
+
+                <div class="range-bar">
+                    <label for="rangeInput">Select specific pages</label>
+                    <div class="range-controls">
+                        <input id="rangeInput" placeholder="For example: 1-5, 8, 10-12">
+                        <button id="rangeBtn">Select pages</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pages-heading">
+                <h2>Your pages</h2>
+                <p>Drag and drop to change the order</p>
+            </div>
+            <div class="page-grid" id="pageGrid"></div>
+        </section>
+
+        <div class="bottom-actions">
+            <button id="clearBtn" class="text-btn">Start over</button>
+        </div>
+
+        <div class="download-panel">
+            <div class="download-copy">
+                <span class="eyebrow">YOUR PDF, YOUR WAY</span>
+                <h2 id="downloadTitle">Create your PDF</h2>
+                <p id="downloadDescription">Choose a name, preview your pages, then download your finished file.</p>
+            </div>
+
+            <div class="download-controls">
+                <div class="filename-field">
+                    <label for="outputName">File name</label>
+                    <div class="filename-input">
+                        <input id="outputName" type="text" value="merged_document" autocomplete="off">
+                        <span>.pdf</span>
+                    </div>
+                </div>
+                <div class="download-buttons">
+                    <button id="previewBtn" class="secondary-btn">Preview PDF</button>
+                    <button id="mergeBtn" class="primary-btn">Create PDF from selection</button>
+                </div>
+            </div>
+            <p id="loading" class="loading-note hidden">Preparing your PDF...</p>
+        </div>
+    </section>
+</main>
+
+<div id="previewModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Page Preview</h2>
+            <button id="closePreview">✕</button>
+        </div>
+        <div id="previewBody"></div>
+    </div>
+</div>
+
+<footer>
+    <p>Merge, split, and organize PDFs with PDF Flow.</p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
