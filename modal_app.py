@@ -7,7 +7,7 @@ image = (
     .workdir("/root")
     .pip_install_from_requirements("requirements.txt")
     .add_local_file("main.py", remote_path="/root/main.py")
-    .add_local_dir("Frontend", remote_path="/root/frontend")
+    .add_local_dir("Frontend", remote_path="/root/Frontend")
 )
 
 
