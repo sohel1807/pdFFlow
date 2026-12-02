@@ -46,16 +46,16 @@ API. The deployment URL is used as the frontend's API base URL.
 
 ## Deploy the frontend to Vercel
 
-Import the repository into Vercel with the project root as the root directory.
+Import the repository into Vercel and set **Root Directory** to `Frontend`.
 Set the Vercel **Framework Preset** to **Other**; the project deploys only the
 static frontend, while the Python API is hosted on Modal.
 In **Project Settings → Environment Variables**, add `MODAL_API_URL` for the
 Production and Preview environments, using the HTTPS origin printed by
 `modal deploy` (for example,
 `https://your-workspace--pdf-flow-fastapi-app.modal.run`). Do not include a
-path. Then deploy; `vercel.json` runs `npm run build` and publishes `dist`.
-`.vercelignore` excludes the Python backend from Vercel so it deploys only the
-static frontend; deploy the backend separately with Modal.
+path. Then deploy; `Frontend/vercel.json` runs `npm run build` and publishes
+`dist`. `.vercelignore` excludes the Python backend from Vercel so it deploys
+only the static frontend; deploy the backend separately with Modal.
 
 The Modal app allows browser requests from `*.vercel.app` deployments. If you
 use a custom frontend domain, update the CORS origin policy in `modal_app.py`
@@ -77,9 +77,9 @@ Frontend/style.css   Layout and styling
 Frontend/script.js   Upload, editing, sorting, and download behavior
 requirements.txt     Python dependencies
 modal_app.py         Modal deployment entrypoint
-build.js             Vercel frontend build script
-package.json         Frontend build command
-vercel.json          Vercel build configuration
+Frontend/build.js    Vercel frontend build script
+Frontend/package.json Frontend build command
+Frontend/vercel.json Vercel build configuration
 ```
 
 `Frontend/api-config.js` is the same-origin fallback used when serving the

@@ -25,12 +25,11 @@ if (
     throw new Error("MODAL_API_URL must be an HTTPS origin without a path.");
 }
 
-const frontendDir = path.join(__dirname, "Frontend");
 const outputDir = path.join(__dirname, "dist");
 fs.mkdirSync(outputDir, { recursive: true });
 
 for (const file of ["index.html", "script.js", "style.css"]) {
-    let contents = fs.readFileSync(path.join(frontendDir, file), "utf8");
+    let contents = fs.readFileSync(path.join(__dirname, file), "utf8");
 
     if (file === "index.html") {
         contents = contents.split("/static/").join("/");
