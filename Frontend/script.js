@@ -1,4 +1,5 @@
 
+const API_BASE_URL = window.PDF_API_BASE_URL || "";
 const fileInput = document.getElementById("fileInput");
 const addFilesInput = document.getElementById("addFiles");
 const uploadSection = document.getElementById("uploadSection");
@@ -213,7 +214,7 @@ async function addPDFs(files) {
     clearMessage();
 
     try {
-        const response = await fetch("/inspect", {
+        const response = await fetch(`${API_BASE_URL}/inspect`, {
             method: "POST",
             body: formData
         });
@@ -581,7 +582,7 @@ document.getElementById("mergeBtn").onclick = async () => {
     clearMessage();
 
     try {
-        const response = await fetch("/merge", {
+        const response = await fetch(`${API_BASE_URL}/merge`, {
             method: "POST",
             body: formData
         });

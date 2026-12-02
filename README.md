@@ -26,6 +26,37 @@ uvicorn main:app --reload
 
 Open `http://127.0.0.1:8000` in your browser.
 
+## Deploy to Modal
+
+Install and authenticate the Modal CLI:
+
+```bash
+pip install modal
+modal setup
+```
+
+Deploy from the project root:
+
+```bash
+modal deploy modal_app.py
+```
+
+Modal installs the Python dependencies from `requirements.txt` and hosts the
+API. The deployment URL is used as the frontend's API base URL.
+
+## Deploy the frontend to Vercel
+
+Import the repository into Vercel with the project root as the root directory.
+In **Project Settings → Environment Variables**, add `MODAL_API_URL` for the
+Production and Preview environments, using the HTTPS origin printed by
+`modal deploy` (for example,
+`https://your-workspace--pdf-flow-fastapi-app.modal.run`). Do not include a
+path. Then deploy; `vercel.json` runs `npm run build` and publishes `dist`.
+
+The Modal app allows browser requests from `*.vercel.app` deployments. If you
+use a custom frontend domain, update the CORS origin policy in `modal_app.py`
+to include that origin.
+
 ## Limits
 
 - Maximum 25 MB per PDF
@@ -40,4 +71,8 @@ Frontend/index.html  Main web interface
 Frontend/style.css   Layout and styling
 Frontend/script.js   Upload, editing, sorting, and download behavior
 requirements.txt     Python dependencies
+modal_app.py         Modal deployment entrypoint
+build.js             Vercel frontend build script
+package.json         Frontend build command
+vercel.json          Vercel build configuration
 ```
