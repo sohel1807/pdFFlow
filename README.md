@@ -52,6 +52,8 @@ Production and Preview environments, using the HTTPS origin printed by
 `modal deploy` (for example,
 `https://your-workspace--pdf-flow-fastapi-app.modal.run`). Do not include a
 path. Then deploy; `vercel.json` runs `npm run build` and publishes `dist`.
+`.vercelignore` excludes the Python backend from Vercel so it deploys only the
+static frontend; deploy the backend separately with Modal.
 
 The Modal app allows browser requests from `*.vercel.app` deployments. If you
 use a custom frontend domain, update the CORS origin policy in `modal_app.py`

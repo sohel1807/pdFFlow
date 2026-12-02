@@ -1,0 +1,6 @@
+*.py
+requirements.txt
+venv/
+.venv/
+__pycache__/
+*.py[cod]
