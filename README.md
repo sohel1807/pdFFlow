@@ -68,6 +68,7 @@ to include that origin.
 ```text
 main.py              FastAPI server and PDF processing
 Frontend/index.html  Main web interface
+Frontend/api-config.js Local API URL fallback for same-origin serving
 Frontend/style.css   Layout and styling
 Frontend/script.js   Upload, editing, sorting, and download behavior
 requirements.txt     Python dependencies
@@ -76,3 +77,7 @@ build.js             Vercel frontend build script
 package.json         Frontend build command
 vercel.json          Vercel build configuration
 ```
+
+`Frontend/api-config.js` is the same-origin fallback used when serving the
+frontend from Modal or locally. The Vercel build writes `dist/api-config.js`
+with the `MODAL_API_URL` environment variable.

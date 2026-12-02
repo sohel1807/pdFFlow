@@ -34,14 +34,6 @@ for (const file of ["index.html", "script.js", "style.css"]) {
 
     if (file === "index.html") {
         contents = contents.split("/static/").join("/");
-        const scriptTag = '<script src="/script.js"></script>';
-        if (!contents.includes(scriptTag)) {
-            throw new Error("Could not find the frontend script tag in index.html.");
-        }
-        contents = contents.replace(
-            scriptTag,
-            '<script src="/api-config.js"></script>\n    ' + scriptTag
-        );
     }
 
     fs.writeFileSync(path.join(outputDir, file), contents);
