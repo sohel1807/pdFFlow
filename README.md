@@ -47,6 +47,8 @@ API. The deployment URL is used as the frontend's API base URL.
 ## Deploy the frontend to Vercel
 
 Import the repository into Vercel with the project root as the root directory.
+Set the Vercel **Framework Preset** to **Other**; the project deploys only the
+static frontend, while the Python API is hosted on Modal.
 In **Project Settings → Environment Variables**, add `MODAL_API_URL` for the
 Production and Preview environments, using the HTTPS origin printed by
 `modal deploy` (for example,
